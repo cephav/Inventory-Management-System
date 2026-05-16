@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Inventory Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            height: 100%;
+            width: 250px;
+            background-color: #4CAF50;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #45a049;
+        }
+
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Content Area Styles */
+        .content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #333;
+        }
+
+        .dashboard-header p {
+            font-size: 18px;
+            color: #777;
+        }
+
+        /* Products Management Section */
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .form-section h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Add New Product Form */
+        .form-section form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section form input,
+        .form-section form select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-section form button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-section form button:hover {
+            background-color: #45a049;
+        }
+
+        /* Products Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 12px;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        button.delete-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button.delete-btn:hover {
+            background-color: #e44d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Inventory Dashboard</h2>
+        <ul>
+            <li><a href="home.html">Dashboard</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="#">Sales</a></li>
+            <li><a href="#">Suppliers</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="#">Reports</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+        <!-- Products Management Section -->
+        <div class="form-section">
+            <h3>Manage Products</h3>
+            
+            <!-- Add New Product Form -->
+            <h4>Add New Product</h4>
+            <form id="add-product-form">
+                <label for="product-name">Product Name:</label>
+                <input type="text" id="product-name" name="product-name" required>
+
+                <label for="product-category">Category:</label>
+                <select id="product-category" name="product-category">
+                    <option value="electronics">Electronics</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="grocery">Grocery</option>
+                    <option value="furniture">Furniture</option>
+                </select>
+
+                <label for="product-price">Price ($):</label>
+                <input type="number" id="product-price" name="product-price" required step="0.01">
+
+                <label for="product-quantity">Quantity:</label>
+                <input type="number" id="product-quantity" name="product-quantity" required>
+
+                <button type="submit">Add Product</button>
+            </form>
+
+            <h4>Existing Products</h4>
+            <!-- Product Table -->
+            <table id="products-table">
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="products-body">
+                    <!-- Products data will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>

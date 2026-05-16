@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Inventory Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        .sidebar {
+            height: 100%;
+            width: 250px;
+            background-color: #4CAF50;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #45a049;
+        }
+
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Content Area Styles */
+        .content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #333;
+        }
+
+        .dashboard-header p {
+            font-size: 18px;
+            color: #777;
+        }
+
+        .chart-container {
+            width: 80%;
+            margin: auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dropdown and Filters */
+        .filters {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .filters select,
+        .filters button {
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .export-btn {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .export-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Inventory Dashboard</h2>
+        <ul>
+            <li><a href="home.html">Dashboard</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="sales.html">Sales</a></li>
+            <li><a href="suppliers.html">Suppliers</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="reports.html">Reports</a></li> <!-- Redirects to reports page -->
+            <li><a href="settings.html">Settings</a></li>
+            <li><a href="logout.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+        <div class="dashboard-header">
+            <h1>Reports - Sales & Inventory Data</h1>
+            <p>Visualize and analyze your sales, inventory, and supplier performance.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <select id="reportType">
+                <option value="sales">Sales Report</option>
+                <option value="inventory">Inventory Report</option>
+                <option value="suppliers">Supplier Report</option>
+            </select>
+
+            <button onclick="generateReport()">Generate Report</button>
+            <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+        </div>
+
+        <!-- Report Chart -->
+        <div class="chart-container">
+            <canvas id="reportChart"></canvas>
+        </div>
+
+    </div>
+
+    <script>
+        // Function to generate and display the report
+        function generateReport() {
+            const reportType = document.getElementById("reportType").value;
+
+            // Sample Data for Sales Report
+            const salesData = {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], // months
+                datasets: [{
+                    label: 'Sales Units',
+                    data: [120, 150, 130, 170, 190, 220, 210, 230, 200, 180, 160, 250], // forecasted sales data
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            };
+
+            // Sample Data for Inventory Report
+            const inventoryData = {
+                labels: ['Product A', 'Product B', 'Product C', 'Product D'], // products
+                datasets: [{
+                    label: 'Stock Quantity',
+                    data: [120, 75, 50, 200], // quantities of products
+                    backgroundColor: ['#4CAF50', '#FFC107', '#FF5722', '#2196F3'],
+                    borderWidth: 1
+                }]
+            };
+
+            // Sample Data for Supplier Report
+            const supplierData = {
+                labels: ['Supplier 1', 'Supplier 2', 'Supplier 3'],
+                datasets: [{
+                    label: 'Orders Received',
+                    data: [40, 90, 60],
+                    backgroundColor: '#FF6347',
+                    borderWidth: 1
+                }]
+            };
+
+            let reportData = {};
+
+            // Choose chart data based on report type
+            if (reportType === 'sales') {
+                reportData = salesData;
+            } else if (reportType === 'inventory') {
+                reportData = inventoryData;
+            } else if (reportType === 'suppliers') {
+                reportData = supplierData;
+            }
+
+            // Initialize chart
+            const ctx = document.getElementById('reportChart').getContext('2d');
+            new Chart(ctx, {
+                type: reportType === 'inventory' ? 'bar' : 'line', // Inventory is bar, others are line
+                data: reportData,
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Function to export data to CSV
+        function exportCSV() {
+            const reportType = document.getElementById("reportType").value;
+            let data = '';
+
+            // Example of generating CSV data for different reports
+            if (reportType === 'sales') {
+                data = 'Month,Sales Units\nJan,120\nFeb,150\nMar,130\nApr,170\nMay,190\nJun,220\nJul,210\nAug,230\nSep,200\nOct,180\nNov,160\nDec,250';
+            } else if (reportType === 'inventory') {
+                data = 'Product,Stock Quantity\nProduct A,120\nProduct B,75\nProduct C,50\nProduct D,200';
+            } else if (reportType === 'suppliers') {
+                data = 'Supplier,Orders Received\nSupplier 1,40\nSupplier 2,90\nSupplier 3,60';
+            }
+
+            // Create CSV file
+            const blob = new Blob([data], { type: 'text/csv' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `${reportType}-report.csv`;
+            link.click();
+        }
+    </script>
+
+</body>
+
+</html>

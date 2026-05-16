@@ -1,0 +1,258 @@
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Inventory Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            height: 100%;
+            width: 250px;
+            background-color: #4CAF50;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 20px;
+            color: white;
+            padding-left: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #45a049;
+        }
+
+        .sidebar ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Content Area Styles */
+        .content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            text-align: center;
+            padding: 20px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #333;
+        }
+
+        .dashboard-header p {
+            font-size: 18px;
+            color: #777;
+        }
+
+        /* Dashboard Overview Styles */
+        .overview {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .overview .card {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            width: 22%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .overview .card h3 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .overview .card p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        /* Forms and Tables Styles */
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .form-section form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section form input,
+        .form-section form select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .form-section form button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .form-section form button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 12px;
+        }
+
+        th {
+            background-color: #f4f4f4;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #e44d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>Inventory Dashboard</h2>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="#">Sales</a></li>
+            <li><a href="suppliers.html">Suppliers</a></li>
+            <li><a href="orders.html">Orders</a></li> <!-- Updated to link to orders.html -->
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="#">Settings</a></li>
+            <li><a href="#">Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content">
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome to the Inventory Management System</p>
+        </div>
+
+        <!-- Dashboard Overview -->
+        <div class="overview">
+            <div class="card">
+                <h3>500</h3>
+                <p>Products in Stock</p>
+            </div>
+            <div class="card">
+                <h3>100</h3>
+                <p>Suppliers</p>
+            </div>
+            <div class="card">
+                <h3>25</h3>
+                <p>Low Stock Alerts</p>
+            </div>
+            <div class="card">
+                <h3>30</h3>
+                <p>Orders Pending</p>
+            </div>
+        </div>
+
+        <!-- Orders Management Section -->
+        <div class="form-section">
+            <h3>Create a New Order</h3>
+            <form id="create-order-form">
+                <label for="order-product">Product:</label>
+                <select id="order-product" name="order-product">
+                    <!-- Dynamically populated from products -->
+                </select>
+                <label for="order-quantity">Quantity:</label>
+                <input type="number" id="order-quantity" name="order-quantity" required>
+                <button type="submit">Create Order</button>
+            </form>
+
+            <h3>Orders History</h3>
+            <table id="orders-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-body">
+                    <!-- Orders data will be dynamically inserted here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>
